@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steel & Concrete Works - Semarelda Technical Works</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Cormorant+Garamond:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .service-hero-page {
+            position: relative;
+            padding: 180px 0 100px;
+            background: linear-gradient(rgba(26, 35, 50, 0.85), rgba(26, 35, 50, 0.85)),
+                        url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2070') center/cover;
+            text-align: center;
+        }
+
+        .service-hero-page h1 {
+            font-size: 56px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .service-hero-page p {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-orange);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            transition: gap 0.3s ease;
+        }
+
+        .back-link:hover {
+            gap: 1rem;
+        }
+
+        .service-content {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .service-detail-box {
+            background: var(--light-gray);
+            padding: 3rem;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+        }
+
+        .service-detail-box h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--dark-navy);
+            margin-bottom: 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .service-detail-box p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 15px;
+        }
+
+        .service-detail-box ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 2rem;
+        }
+
+        .service-detail-box ul li {
+            padding: 1rem 0;
+            color: var(--text-dark);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .service-detail-box ul li:last-child {
+            border-bottom: none;
+        }
+
+        .service-detail-box ul li i {
+            color: var(--primary-orange);
+            font-size: 20px;
+            margin-top: 0.2rem;
+        }
+
+        .service-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark-navy);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .feature-card h3 i {
+            color: var(--primary-orange);
+            font-size: 24px;
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, var(--primary-orange), #ff8c6b);
+            padding: 3rem;
+            border-radius: 12px;
+            text-align: center;
+            color: white;
+            margin-top: 4rem;
+        }
+
+        .cta-box h2 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .cta-box p {
+            font-size: 16px;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .service-hero-page {
+                padding: 120px 0 60px;
+            }
+
+            .service-hero-page h1 {
+                font-size: 32px;
+            }
+
+            .service-hero-page p {
+                font-size: 16px;
+            }
+
+            .service-detail-box {
+                padding: 2rem 1.5rem;
+            }
+
+            .service-detail-box h2 {
+                font-size: 26px;
+            }
+
+            .service-features {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-box {
+                padding: 2rem 1.5rem;
+            }
+
+            .cta-box h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <button onclick="switchLanguage('en')" class="active" id="lang-en">
+            <i class="fas fa-globe"></i> English
+        </button>
+        <button onclick="switchLanguage('ar')" id="lang-ar">
+            <i class="fas fa-globe"></i> العربية
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-hard-hat"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="brand-name" data-en="SEMARELDA" data-ar="سيماريلدا">SEMARELDA</span>
+                    <span class="brand-tagline" data-en="TECHNICAL WORKS" data-ar="الأعمال الفنية">TECHNICAL WORKS</span>
+                </div>
+            </a>
+            
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" data-en="HOME" data-ar="الرئيسية">HOME</a></li>
+                    <li><a href="index.html#about" data-en="ABOUT" data-ar="من نحن">ABOUT</a></li>
+                    <li class="dropdown">
+                        <a href="index.html#services" class="dropdown-toggle active">
+                            <span data-en="SERVICES" data-ar="الخدمات">SERVICES</span> <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <div class="dropdown-menu">
+                            <a href="steel-concrete.html" data-en="Steel & Concrete Works" data-ar="أعمال الحديد والخرسانة">Steel & Concrete Works</a>
+                            <a href="block-plastering.html" data-en="Block & Plastering" data-ar="البلوك والتلييس">Block & Plastering</a>
+                            <a href="interior-fitout.html" data-en="Interior Fit-Out & Decor" data-ar="التشطيبات الداخلية والديكور">Interior Fit-Out & Decor</a>
+                            <a href="ac-hvac.html" data-en="AC Installation & HVAC" data-ar="تركيب المكيفات والتهوية">AC Installation & HVAC</a>
+                            <a href="landscaping.html" data-en="Smart Landscaping" data-ar="تنسيق الحدائق الذكية">Smart Landscaping</a>
+                            <a href="electrical-plumbing.html" data-en="Electrical & Plumbing" data-ar="الكهرباء والسباكة">Electrical & Plumbing</a>
+                            <a href="waterproofing.html" data-en="Waterproofing Solutions" data-ar="حلول العزل المائي">Waterproofing Solutions</a>
+                            <a href="painting.html" data-en="Professional Painting" data-ar="الدهانات الاحترافية">Professional Painting</a>
+                            <a href="flooring.html" data-en="Flooring Solutions" data-ar="حلول الأرضيات">Flooring Solutions</a>
+                            <a href="cleaning.html" data-en="Cleaning Services" data-ar="خدمات التنظيف">Cleaning Services</a>
+                        </div>
+                    </li>
+                    <li><a href="index.html#portfolio" data-en="PORTFOLIO" data-ar="معرض الأعمال">PORTFOLIO</a></li>
+                    <li><a href="index.html#testimonials" data-en="TESTIMONIALS" data-ar="آراء العملاء">TESTIMONIALS</a></li>
+                    <li><a href="index.html#contact" data-en="CONTACT" data-ar="اتصل بنا">CONTACT</a></li>
+                </ul>
+            </nav>
+            
+            <a href="tel:00971501102382" class="call-button">
+                <i class="fas fa-phone-alt"></i>
+                <span data-en="Call Now" data-ar="اتصل الآن">Call Now</span>
+            </a>
+
+            <button class="mobile-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Service Hero -->
+    <section class="service-hero-page">
+        <div class="section-container">
+            <h1 data-en="Steel & Concrete Works" data-ar="أعمال الحديد والخرسانة">Steel & Concrete Works</h1>
+            <p data-en="Building strong foundations for UAE's skyline with precision engineering and quality materials" data-ar="بناء أساسات قوية لأفق الإمارات بهندسة دقيقة ومواد عالية الجودة">Building strong foundations for UAE's skyline with precision engineering and quality materials</p>
+        </div>
+    </section>
+
+    <!-- Service Content -->
+    <section class="service-content">
+        <div class="section-container">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i>
+                <span data-en="Back to Home" data-ar="العودة للرئيسية">Back to Home</span>
+            </a>
+
+            <div class="service-detail-box">
+                <h2 data-en="Structural Excellence & Foundation Expertise" data-ar="التميز الإنشائي وخبرة الأساسات">Structural Excellence & Foundation Expertise</h2>
+                <p data-en="At Semarelda Technical Works, our steel and concrete services form the backbone of residential and commercial buildings across the UAE. We specialize in creating robust structural skeletons and foundations that meet international safety standards and Dubai Municipality requirements." data-ar="في سيماريلدا للأعمال الفنية، تشكل خدمات الحديد والخرسانة لدينا العمود الفقري للمباني السكنية والتجارية في جميع أنحاء الإمارات. نحن متخصصون في إنشاء هياكل إنشائية وأساسات قوية تلبي معايير السلامة الدولية ومتطلبات بلدية دبي.">At Semarelda Technical Works, our steel and concrete services form the backbone of residential and commercial buildings across the UAE. We specialize in creating robust structural skeletons and foundations that meet international safety standards and Dubai Municipality requirements.</p>
+                
+                <p data-en="Our experienced team of engineers and construction professionals utilize premium-grade materials and advanced techniques to ensure the structural integrity and longevity of every project. From excavation to final finishing, we maintain the highest standards of quality and safety." data-ar="يستخدم فريقنا ذو الخبرة من المهندسين ومحترفي البناء مواد عالية الجودة وتقنيات متقدمة لضمان السلامة الإنشائية وطول عمر كل مشروع. من الحفر إلى التشطيب النهائي، نحافظ على أعلى معايير الجودة والسلامة.">Our experienced team of engineers and construction professionals utilize premium-grade materials and advanced techniques to ensure the structural integrity and longevity of every project. From excavation to final finishing, we maintain the highest standards of quality and safety.</p>
+
+                <h3 style="margin-top: 2rem; margin-bottom: 1rem; font-size: 24px; color: var(--dark-navy);" data-en="Our Comprehensive Services Include:" data-ar="خدماتنا الشاملة تشمل:">Our Comprehensive Services Include:</h3>
+                <ul>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span data-en="Foundation Excavation & Preparation - Professional site preparation and leveling" data-ar="حفر وتحضير الأساسات - تحضير احترافي للموقع والتسوية">Foundation Excavation & Preparation - Professional site preparation and leveling</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span data-en="Reinforced Concrete Structures - High-strength concrete mixing and pouring" data-ar="هياكل خرسانية مسلحة - خلط وصب خرسانة عالية القوة">Reinforced Concrete Structures - High-strength concrete mixing and pouring</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span data-en="Steel Framework Installation - Precision steel erection and welding" data-ar="تركيب الهياكل الحديدية - تركيب ولحام الحديد بدقة">Steel Framework Installation - Precision steel erection and welding</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span data-en="Column & Beam Construction - Load-bearing structure development" data-ar="بناء الأعمدة والكمرات - تطوير الهياكل الحاملة">Column & Beam Construction - Load-bearing structure development</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span data-en="Slab Casting & Finishing - Professional concrete floor installation" data-ar="صب وتشطيب البلاطات - تركيب أرضيات خرسانية احترافية">Slab Casting & Finishing - Professional concrete floor installation</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span data-en="Structural Waterproofing - Protection against moisture and water damage" data-ar="العزل المائي الإنشائي - حماية ضد الرطوبة وأضرار المياه">Structural Waterproofing - Protection against moisture and water damage</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span data-en="Quality Testing & Certification - DEWA-standard compliance verification" data-ar="اختبار الجودة والشهادات - التحقق من الامتثال لمعايير ديوا">Quality Testing & Certification - DEWA-standard compliance verification</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span data-en="Structural Reinforcement - Enhancement of existing structures" data-ar="التعزيز الإنشائي - تحسين الهياكل القائمة">Structural Reinforcement - Enhancement of existing structures</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="service-features">
+                <div class="feature-card">
+                    <h3>
+                        <i class="fas fa-certificate"></i>
+                        <span data-en="DEWA Compliance" data-ar="الامتثال لديوا">DEWA Compliance</span>
+                    </h3>
+                    <p data-en="All our steel and concrete work meets Dubai Electricity and Water Authority standards and Dubai Municipality building codes for maximum safety and reliability." data-ar="جميع أعمال الحديد والخرسانة لدينا تلبي معايير هيئة كهرباء ومياه دبي وقوانين البناء في بلدية دبي لأقصى درجات السلامة والموثوقية.">All our steel and concrete work meets Dubai Electricity and Water Authority standards and Dubai Municipality building codes for maximum safety and reliability.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>
+                        <i class="fas fa-hard-hat"></i>
+                        <span data-en="Expert Engineers" data-ar="مهندسون خبراء">Expert Engineers</span>
+                    </h3>
+                    <p data-en="Our team consists of certified structural engineers with extensive experience in UAE construction projects, ensuring professional execution at every stage." data-ar="يتكون فريقنا من مهندسين إنشائيين معتمدين ذوي خبرة واسعة في مشاريع البناء في الإمارات، مما يضمن التنفيذ المهني في كل مرحلة.">Our team consists of certified structural engineers with extensive experience in UAE construction projects, ensuring professional execution at every stage.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>
+                        <i class="fas fa-shield-alt"></i>
+                        <span data-en="Premium Materials" data-ar="مواد متميزة">Premium Materials</span>
+                    </h3>
+                    <p data-en="We use only high-grade steel and concrete designed to withstand UAE's extreme temperatures and environmental conditions for long-lasting durability." data-ar="نستخدم فقط الحديد والخرسانة عالية الجودة المصممة لتحمل درجات الحرارة القصوى والظروف البيئية في الإمارات للمتانة طويلة الأمد.">We use only high-grade steel and concrete designed to withstand UAE's extreme temperatures and environmental conditions for long-lasting durability.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>
+                        <i class="fas fa-clock"></i>
+                        <span data-en="Timely Completion" data-ar="الإكمال في الوقت المحدد">Timely Completion</span>
+                    </h3>
+                    <p data-en="We pride ourselves on completing structural work within agreed timelines while maintaining the highest quality standards throughout the construction process." data-ar="نفخر بإكمال الأعمال الإنشائية ضمن الجداول الزمنية المتفق عليها مع الحفاظ على أعلى معايير الجودة طوال عملية البناء.">We pride ourselves on completing structural work within agreed timelines while maintaining the highest quality standards throughout the construction process.</p>
+                </div>
+            </div>
+
+            <div class="cta-box">
+                <h2 data-en="Ready to Build Your Dream Project?" data-ar="هل أنت مستعد لبناء مشروع أحلامك؟">Ready to Build Your Dream Project?</h2>
+                <p data-en="Contact us today for a free consultation and detailed quotation for your steel and concrete work requirements." data-ar="اتصل بنا اليوم للحصول على استشارة مجانية وعرض أسعار مفصل لمتطلبات أعمال الحديد والخرسانة الخاصة بك.">Contact us today for a free consultation and detailed quotation for your steel and concrete work requirements.</p>
+                <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="tel:00971501102382" class="hero-btn">
+                        <i class="fas fa-phone-alt"></i>
+                        <span data-en="Call: +971 50 110 2382" data-ar="اتصل: 971 50 110 2382+">Call: +971 50 110 2382</span>
+                    </a>
+                    <a href="https://wa.me/00971554517468" target="_blank" class="hero-btn secondary">
+                        <i class="fab fa-whatsapp"></i>
+                        <span data-en="WhatsApp: +971 55 451 7468" data-ar="واتساب: 971 55 451 7468+">WhatsApp: +971 55 451 7468</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="section-container">
+            <div class="footer-content">
+                <div class="footer-section footer-about">
+                    <span class="brand-name" data-en="SEMARELDA TECHNICAL WORKS" data-ar="سيماريلدا للأعمال الفنية">SEMARELDA TECHNICAL WORKS</span>
+                    <p data-en="Your trusted partner for all construction and maintenance needs across the UAE. We deliver world-class craftsmanship with professionalism and precision." data-ar="شريكك الموثوق لجميع احتياجات البناء والصيانة في جميع أنحاء الإمارات. نقدم حرفية عالمية المستوى بالاحترافية والدقة.">Your trusted partner for all construction and maintenance needs across the UAE. We deliver world-class craftsmanship with professionalism and precision.</p>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-certificate"></i>
+                            <span data-en="Municipality Approved Standards" data-ar="معايير معتمدة من البلدية">Municipality Approved Standards</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-en="Quick Links" data-ar="روابط سريعة">Quick Links</h3>
+                    <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
+                    <a href="index.html#about" data-en="About Us" data-ar="من نحن">About Us</a>
+                    <a href="index.html#services" data-en="Services" data-ar="الخدمات">Services</a>
+                    <a href="index.html#portfolio" data-en="Portfolio" data-ar="معرض الأعمال">Portfolio</a>
+                    <a href="index.html#contact" data-en="Contact" data-ar="اتصل بنا">Contact</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-en="Our Services" data-ar="خدماتنا">Our Services</h3>
+                    <a href="steel-concrete.html" data-en="Steel & Concrete" data-ar="الحديد والخرسانة">Steel & Concrete</a>
+                    <a href="interior-fitout.html" data-en="Interior Fit-Out" data-ar="التشطيبات الداخلية">Interior Fit-Out</a>
+                    <a href="ac-hvac.html" data-en="AC & HVAC" data-ar="المكيفات والتهوية">AC & HVAC</a>
+                    <a href="landscaping.html" data-en="Landscaping" data-ar="تنسيق الحدائق">Landscaping</a>
+                    <a href="electrical-plumbing.html" data-en="Electrical & Plumbing" data-ar="الكهرباء والسباكة">Electrical & Plumbing</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-en="Contact Information" data-ar="معلومات الاتصال">Contact Information</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:00971501102382">+971 50 110 2382</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <a href="https://wa.me/00971554517468" target="_blank">+971 55 451 7468</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:info@semarelda.ae">info@semarelda.ae</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span data-en="Dubai, United Arab Emirates" data-ar="دبي، الإمارات">Dubai, United Arab Emirates</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p data-en="© 2026 Semarelda Technical Works. All rights reserved. | Municipality Approved | DEWA Standards Compliant" data-ar="© 2026 سيماريلدا للأعمال الفنية. جميع الحقوق محفوظة | معتمد من البلدية | متوافق مع معايير ديوا">© 2026 Semarelda Technical Works. All rights reserved. | Municipality Approved | DEWA Standards Compliant</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/00971554517468" target="_blank" class="whatsapp-float" aria-label="Contact via WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>
